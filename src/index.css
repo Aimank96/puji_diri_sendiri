@@ -738,7 +738,7 @@ button {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   align-items: stretch;
 }
@@ -747,7 +747,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 3rem 2.2rem;
+  padding: 2.5rem 1.6rem;
   position: relative;
   overflow: hidden;
 }
@@ -816,11 +816,13 @@ button {
   display: flex;
   align-items: baseline;
   margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.2rem;
 }
 
 .pkg-price {
   font-family: var(--font-title);
-  font-size: 2.2rem;
+  font-size: 1.65rem;
   font-weight: 800;
   color: #fff;
 }
@@ -1313,3 +1315,86 @@ button {
     padding: 0.8rem 1.2rem;
   }
 }
+
+/* ==========================================================================
+   Cosmic Spotlight Card (Merawat Kanser Global - Asing)
+   ========================================================================== */
+
+.cosmic-spotlight-container {
+  margin-top: 3.5rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.cosmic-spotlight-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding: 3.5rem 3rem;
+  background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.1) 0%, var(--color-slate-card) 60%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-badge {
+  top: 22px;
+  right: -32px;
+  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+}
+
+.spotlight-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: var(--glass-border);
+  padding-bottom: 2rem;
+  gap: 2.5rem;
+}
+
+.spotlight-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.spotlight-price-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.spotlight-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 1rem;
+}
+
+.spotlight-features-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .spotlight-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  
+  .spotlight-price-wrap {
+    align-items: flex-start;
+    text-align: left;
+  }
+  
+  .spotlight-features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+}
+
