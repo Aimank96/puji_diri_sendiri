@@ -122,7 +122,10 @@ const AchievementsDetailed = ({ initialSelectedId, onBackToHome }) => {
       <div className="archive-dashboard glass-card">
         {/* Sidebar Selector */}
         <div className="archive-sidebar">
-          <p className="archive-sidebar-title">Senarai Fail Rekod</p>
+          <div className="archive-sidebar-header">
+            <p className="archive-sidebar-title">Senarai Fail Rekod</p>
+            <span className="mobile-scroll-hint">← Leret senarai →</span>
+          </div>
           <div className="archive-tab-list">
             {achievements.map((ach) => (
               <button

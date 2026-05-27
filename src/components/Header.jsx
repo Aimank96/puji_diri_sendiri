@@ -40,7 +40,7 @@ const Header = () => {
       </div>
 
       <div className="contact-card">
-        <div className="contact-title">Secure Terminal</div>
+        <div className="contact-title">Hubungi Saya</div>
         <div className="contact-item">
           <span className="label">E-Mail:</span>
           <span className="val glow-text">aimank96@gmail.com</span>

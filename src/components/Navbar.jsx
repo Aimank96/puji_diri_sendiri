@@ -21,22 +21,10 @@ const Navbar = ({ currentPath, onNavigate }) => {
             Profil
           </li>
           <li 
-            className="navbar-item" 
-            onClick={() => handleItemClick('/', 'pujian')}
-          >
-            Testimoni
-          </li>
-          <li 
             className={`navbar-item ${currentPath === '/achievements' ? 'active-page' : ''}`} 
             onClick={() => handleItemClick('/achievements')}
           >
             Pencapaian
-          </li>
-          <li 
-            className="navbar-item" 
-            onClick={() => handleItemClick('/', 'hubungi')}
-          >
-            Terminal
           </li>
           <li 
             className={`navbar-item highlight-nav-item ${currentPath === '/package' ? 'active-page' : ''}`} 
