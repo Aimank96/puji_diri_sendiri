@@ -115,8 +115,22 @@ const ParticleBg = () => {
     };
 
     const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const newWidth = window.innerWidth;
+      const newHeight = window.innerHeight;
+
+      // Elakkan resize semula canvas jika hanya tinggi (height) yang berubah sedikit pada peranti mudah alih (mobile address bar collapse)
+      // Kita hanya lakukan resize penuh jika lebar skrin berubah (e.g. pusing peranti) atau tinggi berubah dengan signifikan (>120px)
+      if (newWidth !== width || Math.abs(newHeight - height) > 120) {
+        width = canvas.width = newWidth;
+        height = canvas.height = newHeight;
+
+        // Re-initialize particles
+        particles.length = 0;
+        const newMaxParticles = Math.min(60, Math.floor((width * height) / 25000));
+        for (let i = 0; i < newMaxParticles; i++) {
+          particles.push(new Particle());
+        }
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -144,6 +158,8 @@ const ParticleBg = () => {
         height: '100%',
         zIndex: 0,
         pointerEvents: 'none',
+        transform: 'translate3d(0, 0, 0)', // Force GPU Acceleration to prevent mobile scroll jitter
+        willChange: 'transform',
       }}
     />
   );
